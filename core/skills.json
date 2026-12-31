@@ -86,5 +86,11 @@
   ],
   "game-naming": [
     "project.json"
+  ],
+  "vfx": [
+    "project.json",
+    "art-direction.json",
+    "runtime-budget.json",
+    "validation.json"
   ]
 }

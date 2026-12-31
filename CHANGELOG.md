@@ -5,6 +5,7 @@ All notable changes to GameKit are documented in this file.
 ## [Unreleased]
 
 ### Added
+- New `vfx` skill: event-tier workflow with Artist approval gate, VFX Style DNA from Concept DNA, mechanics-first playbooks, implementation/mobile-budget rules, QA with a measurable rubric and `scripts/check_vfx.py` (flash rate, reduced variant, project-declared budgets, tier monotonicity), plus the research report `docs/game-vfx-research-2026.md`.
 - `ui-reskin` reference `ui-quality.md` (Concept DNA and concept-fit gate with the rule that the three concepts differ in frame material/shape/font, mechanics-first genre playbooks, icon/backdrop/character-art quality, measurable rubric and blockers), plus the research report `docs/game-ui-research-2026.md`. One file keeps the task preflight output under the 2000-character test limit.
 
 ### Changed

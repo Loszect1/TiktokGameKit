@@ -78,7 +78,7 @@ Dùng `skills/model-3d/scripts/gen-image.mjs` (ảnh `--ref` đầu tiên là �
 - Nhân vật: silhouette tô đen nhận ra; hình tròn = thân thiện, vuông = vững, tam giác = nhanh/nguy hiểm, có thể pha trộn; rim light cùng hướng ánh sáng cảnh; crop an toàn theo tỷ lệ; chừa vùng trống cho logo/CTA.
 
 ### Rubric trước khi giao Artist (0–5, Concept fit ×2)
-1. Concept fit · 2. Readability · 3. Phân cấp (1 CTA chính) · 4. Che gameplay · 5. Công thái học ngón cái · 6. Nhất quán · 7. Phản hồi/juice · 8. Trung thực monetization.
+1. Concept fit · 2. Readability · 3. Phân cấp (1 CTA chính) · 4. Che gameplay · 5. Công thái học ngón cái · 6. Nhất quán · 7. Phản hồi/juice (chuyển động chấm bằng skill [vfx](../../vfx/workflow.md), không chấm từ ảnh tĩnh) · 8. Trung thực monetization.
 
 **Blocker (đo được, không thương lượng):** ≤5–6 điều khiển hiện cùng lúc; chạm hay dùng ≥44 pt, menu ≥28 pt; chữ ≥11 pt; tương phản chữ 4.5:1 (chữ lớn/inactive 3:1) đo ở vùng nền xấu nhất; không phần tử tương tác trong vùng capsule, dải playable, ngoài safeArea; icon qua test tô đen + thang xám; nhãn Ads + thưởng hiển thị trước + trạng thái unavailable.
 
