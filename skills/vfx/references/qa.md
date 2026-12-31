@@ -2,12 +2,14 @@
 
 ## Bằng chứng
 - Chuỗi frame hoặc video quay từ **build đang chạy** trên thiết bị đích (hoặc máy dev, ghi rõ), cho mỗi sự kiện đại diện mỗi bậc; cả ba chế độ đầy đủ, giảm, tắt. Ảnh tĩnh và mockup không phải bằng chứng.
+- Mọi tuyên bố "đã tối ưu" cần số TRƯỚC và SAU (draw call, cấp phát gradient mỗi frame, thời gian frame) đo trên cùng cảnh và thiết bị, không suy từ đọc code.
 - Số đo cùng cảnh và thiết bị với bản gốc: hạt sống đỉnh, độ phủ màn hình (0–1), số lớp overdraw, draw call, thời gian frame, thời lượng hiệu ứng, hit-stop (ms), số nhịp sáng/giây. Ghi thiết bị, preset chất lượng, revision, viewport.
 - Ghi riêng: đã đo trên thiết bị thật, trên trình duyệt hay trên máy dev; phần chưa chạy và lý do. Thiếu runtime hoặc thiết bị là BLOCKED hoặc NOT_RUN, không bao giờ PASS.
 
 ## An toàn (blocker)
 - Không hiệu ứng nào nhấp nháy quá **3 lần/giây** ở kích thước đáng kể `[V]` (WCAG 2.3.1, mức A; XAG 118). Ngưỡng chi tiết: đổi độ sáng tương đối ≥10% với phía tối hơn dưới 0,8; flash đỏ khi một cực bão hoà đỏ (R/(R+G+B) ≥ 0,8). Hai nguồn nêu diện tích khác nhau (≈20% màn hình; ≈25% trường nhìn 10°), nên dùng quy tắc chặt: không vượt 3/s bất kể diện tích.
 - Cách sửa `[V]`: giảm tương phản giữa phần sáng và tối nhất, giảm tần số, giảm diện tích, giảm bão hoà đỏ. Công cụ kiểm tra: PEAT (Trace Center) hoặc Harding FPA; script của repo không thay thế chúng.
+- Hash trạng thái chạy/save giống từng byte khi bật và khi tắt lớp hiệu ứng (đo bằng cùng seed và cùng chuỗi input); lệch là lỗi.
 - Hiệu ứng có rung camera, blur hoặc flash phải có biến thể giảm và cho người chơi tắt `[V]` (XAG 117, khuyến nghị; repo đặt thành blocker vì chi phí thấp).
 - Haptic phải tuỳ chọn.
 

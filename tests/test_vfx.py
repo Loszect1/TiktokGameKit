@@ -116,6 +116,22 @@ class SkillPackaging(unittest.TestCase):
                     self.assertTrue((md.parent / target).resolve().exists(),
                                     f"{md.name} links to missing {target}")
 
+    def test_reuse_determinism_and_before_after_rules_are_documented(self):
+        workflow = (SKILL / "workflow.md").read_text(encoding="utf-8")
+        for word in ("reuse", "modify", "new", "chưa tra thư viện"):
+            self.assertIn(word, workflow)
+        impl = (SKILL / "references" / "implementation.md").read_text(encoding="utf-8")
+        self.assertIn("không đi vào state được lưu hoặc băm", impl)
+        qa = (SKILL / "references" / "qa.md").read_text(encoding="utf-8")
+        self.assertIn("TRƯỚC và SAU", qa)
+        self.assertIn("Hash trạng thái", qa)
+
+    def test_public_repo_files_contain_no_private_paths(self):
+        for path in [SKILL / "workflow.md", *(SKILL / "references").glob("*.md"),
+                     ROOT / "docs" / "game-vfx-research-2026.md"]:
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"[A-Za-z]:[\\/](?:Users|Projects)", path.name)
+
     def test_ui_reskin_points_to_vfx_outside_the_pinned_prefix(self):
         workflow = (ROOT / "skills" / "ui-reskin" / "workflow.md").read_text(encoding="utf-8")
         prefix, marker, rest = workflow.partition("\n5. **")
