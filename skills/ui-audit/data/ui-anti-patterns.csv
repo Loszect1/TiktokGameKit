@@ -1,0 +1,10 @@
+id,signal,impact,remedy,severity
+hit-only,icon cách xa nhưng hit overlap,bắt nhầm kéo,đo biên nhận pointer thực,critical
+silent-blocker,panel ẩn vẫn nhận raycast,mất điều khiển,kiểm tra layer và callback,critical
+drift,giá đổi làm nút nhảy,tap sai,giữ anchor và chừa chiều rộng,high
+occlusion,ngón che đích khi giữ,không thấy mục tiêu,thử ngón trái và phải,high
+inset,hit cạnh thanh gesture,mất thao tác,đo lại theo insets,critical
+popup,tap thả xuyên popup,thực thi hai lần,kiểm tra down và up qua chuyển state,critical
+hierarchy,offer nổi hơn cảnh báo,bỏ sót thông tin,giảm cạnh tranh thị giác,high
+spacing,cụm tương đương có gap lệch,khó quét mắt,đối chiếu token cùng nhóm,medium
+feedback,nhấn làm đổi hit hoặc đẩy nút khác,mất chuỗi input,giữ khung ổn định,high

@@ -1,0 +1,14 @@
+{
+  "inventory_id": "",
+  "baseline": "",
+  "discovery": {
+    "entry_points": "",
+    "bindings": "",
+    "catalog": "",
+    "outside_gameplay": "",
+    "totals": {"screens": null, "states": null, "assets": null}
+  },
+  "screens": {},
+  "assets": {},
+  "unresolved": []
+}

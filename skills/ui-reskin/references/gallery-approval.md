@@ -6,6 +6,26 @@ Tạo hoặc duy trì tab/route/scene riêng cho Artist. Các mục là Overview
 
 Tiêm fixture trong môi trường review (số tiền lớn, tên dài, multiline, pet locked/unlocked, loading, selected). Cô lập save và dịch vụ gameplay bằng adapter, không cấp thưởng/mua thật và không thay đổi quy tắc unlock của game. Cung cấp preset tỷ lệ và công cụ bật/tắt safe area, padding, margin/gap, trục alignment, anchor, bounding box, collision highlight, touch area và 9-slice. Giữ bản review trên revision mới nhất, và hiển thị revision đang xem. Artist dùng Gallery để đối chiếu reference, thẩm mỹ/chất liệu, biến dạng, responsive và tương tác.
 
+## Đối chiếu toàn bộ UI
+
+Với reskin toàn game, lấy danh sách dự kiến từ [kiểm kê ban đầu](../../ui-audit/references/ui-inventory.md). Trong Overview hiển thị số màn hình, state, asset dự kiến và đã kiểm tra, tách các mục thiếu, lỗi và chưa Approve. Giữ hàng cho mục thiếu preview thay vì ẩn khỏi danh sách. Trong Screens cho mở từng màn hình, popup, overlay và state qua ID. Trong Assets hiển thị từng asset UI và biến thể kèm ID, nguồn, trước/sau khi có, hành động và liên kết tới **mọi** màn hình/state sử dụng. Cho lọc theo nhóm, ngoại lệ hoặc mục còn thiếu. Tách mục loại trừ và lý do khỏi số asset đã reskin.
+
+Liên kết ID ở danh mục với component và scope thực trong Gallery. Dùng revision của asset/token trong các component liên quan để khi sửa chung, mọi nơi bị tác động trở về Modified nếu đã duyệt. Kết quả đối chiếu không tạo hoặc thay đổi bản ghi Approve. Không yêu cầu Artist bấm từng asset khi đã duyệt nhóm gồm đúng các thành viên và revision hiển thị.
+
+## Đối chiếu HUD trong bản review
+
+Sau các bước duyệt trước triển khai, cho Artist chọn màn hình, state, fixture, viewport và bật từng lớp sau. Dùng chung ID, tọa độ và kích thước với [plan QA](technical-qa.md). Overlay chỉ dùng cho review, không nhận raycast, không che hoặc thay đổi tương tác gốc.
+
+| Lớp | Hiển thị |
+|---|---|
+| Vùng gameplay và chuyển động | Viền liền kèm tên vùng cần nhìn, đường đi và các mẫu theo thời gian, phân biệt ước lượng với đo thật |
+| Vùng thao tác | Viền nét đứt cho hit, vùng kéo, chủ điều khiển, phạm vi joystick và tầm với tay trái/phải nếu có dữ liệu |
+| Ưu tiên và xung đột | ID, P0–P4, vùng giao nhau có nhãn visual/input, gap, mức lỗi và lý do. Không dùng riêng màu sắc để báo lỗi |
+| Trước / sau | Cùng camera, state và viewport. Ghi revision gốc, revision đang xem và phương án L. Bản gốc có thể là ảnh có nhãn, bản mới dùng UI thật |
+| Trạng thái | Chuyển nhanh giữa các pha thực tế như Idle, kéo hết lực, bay, kết quả. Hiện các case chưa đo và cảnh báo |
+
+Kiểm tra bật/tắt lớp không đổi đích nhận pointer. Khi thiếu bản gốc, adapter hoặc dữ liệu chuyển động, nêu UNVERIFIED đúng mục. Không mô phỏng số đo thành bằng chứng runtime. Nếu có scope layout, fingerprint gồm anchor, hit, scale, breakpoint, quy tắc theo state và dependency ảnh hưởng bản hiển thị. Không dùng kết quả script để tự Approve.
+
 ## Trạng thái và phạm vi
 
 Dùng [UI_APPROVALS.json](../assets/templates/UI_APPROVALS.json). Lưu dữ liệu trong dự án qua service dev/review hoặc cơ chế ghi của engine. Nếu lưu backing store khác, cung cấp snapshot JSON bền vững theo quy ước dự án để phiên AI sau đọc được. Ưu tiên một nguồn sự thật và kiểm tra cả reload lẫn phiên mới. Local storage, chat, ảnh, copy trạng thái và im lặng không tạo phê duyệt cho UI đã triển khai. Chat chỉ mở gate concept trước khi triển khai (xem [workflow](../workflow.md)); gate đó cho phép bắt đầu làm, không thay cho Approve. Artist chỉ cần bấm **Approve**. Nếu muốn sửa thêm, Artist trao đổi qua chat. Không yêu cầu nhập feedback hoặc gửi xác nhận qua chat.
@@ -26,4 +46,5 @@ Dùng [UI_APPROVALS.json](../assets/templates/UI_APPROVALS.json). Lưu dữ li�
 
 - `review_build` là ID duy nhất của build hiện tại. `components[id]` có `source`, `group_id` và `scope_revisions` (map tên scope → revision). `groups[id]` và `screens[id]` có `component_ids`. Lưu mapping inventory từ source khi cập nhật review build.
 - Mỗi mục `approvals[]` có `id`, `review_build`, `artist_id`, `approved_at` (ISO 8601), `source` = `gallery`, và `items` (danh sách `component_id`, `scope`, `revision`). Giao dịch group chứa tất cả scope được hiển thị. Khi khôi phục revision, bản ghi Gallery khớp vẫn truy xuất được.
+- `auto_qa[]` là tùy chọn, chỉ dùng khi `concept.md` có ủy quyền thường trực. Mỗi mục có `id`, `review_build`, `approver` = `agent-autoqa`, `ran_at` (ISO 8601), `items` (danh sách `component_id`, `scope`, `revision`) và `result` kèm đường dẫn bằng chứng. Đây là kết quả QA của AI, không phải approval: không đưa vào `approvals[]`, không đổi trạng thái sang Approved và không thay nút Approve của Artist.
 - Mỗi mục `checkpoints[]` có `id`, `reason` (`group-approved` hoặc `before-major-change`), `review_build`, `source_ref`, `group_ids`, và `approval_ids` liên quan. Đọc trạng thái từ các scope và nhật ký. Nếu lưu cache trạng thái, tái tạo cache từ dữ liệu gốc trong cùng lượt cập nhật.

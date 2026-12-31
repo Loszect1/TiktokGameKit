@@ -5,6 +5,10 @@
 - Build review để Artist mở Gallery. Build release qua entry point/target riêng loại bỏ Gallery tab/route/scene, approval handler/storage, dev overlays và fixtures. Kiểm tra manifest hoặc nội dung artifact và smoke-test entry point phù hợp để xác minh phần review vắng mặt. Tài nguyên dùng chung mà game cần vẫn nằm trong build.
 - Chỉ export HTML standalone khi được yêu cầu. Dùng source/release revision đã xác nhận, nhúng tài nguyên, kiểm tra đường dẫn còn phụ thuộc mạng và so khớp với bản game mới nhất trong phạm vi yêu cầu. Báo trạng thái build, vị trí review hoặc file export, phạm vi kiểm tra đã chạy, phần chưa xác minh, trạng thái approval và checkpoint liên quan.
 
+## Báo cáo toàn game
+
+Kèm phiên bản [danh mục và kết quả](../../ui-audit/references/ui-inventory.md), ID build, số màn hình và state đã kiểm tra trên tổng số, số asset reskin, tái dùng, giữ nguyên, loại trừ và còn thiếu. Liệt kê ID lỗi, chưa xác minh, lý do ngoại lệ, checkpoint và tình trạng Artist Approve riêng. Không cộng ngoại lệ vào số asset đã thay. Không dùng ảnh concept, Gallery duyệt một nhóm hoặc kết quả script riêng lẻ để tuyên bố đã xong toàn bộ. Nếu còn thiếu, tiếp tục xử lý trong phạm vi, chỉ bàn giao một phần khi có giới hạn thực tế và nêu rõ giới hạn. Không đóng gói các hồ sơ nội bộ vào release.
+
 ## Lessons Learned
 
 Ghi vào [UI_LESSONS_LEARNED.md](../assets/templates/UI_LESSONS_LEARNED.md) các lỗi dự án có giá trị tái sử dụng. Chuyển bài học tổng quát đã kiểm chứng vào quy tắc tương ứng khi bảo trì skill. Giữ ngắn, tránh sao chép lịch sử feedback.

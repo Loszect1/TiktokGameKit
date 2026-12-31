@@ -1,0 +1,11 @@
+mechanic,genre,states,protect,candidates
+slingshot,Slingshot,idle / kéo các hướng / thả / bay / kết quả,ná và vùng kéo cùng đường ngắm và điểm rơi,cụm tiện ích trên hoặc bên ngoài hành lang bay
+joystick,Joystick action,đứng / di chuyển hết biên / tấn công đồng thời,miền joystick cố định hoặc nổi và ngón action,phân theo tay điều khiển gốc
+runner,Endless runner,chạy / đổi làn / nhảy / trượt,làn phía trước và hành lang vuốt,mép trên ngoài điểm nhìn xa
+board,Merge hoặc puzzle,chọn / kéo / ghép / combo,bàn và quỹ đạo đưa vật vào ô biên,booster ngoài bàn
+idle,Idle hoặc tycoon,tap liên tục / nâng cấp / thu hoạch,đối tượng tap và giá tài nguyên,upgrade ổn định cạnh vùng thao tác
+fashion,Fashion,xoay / zoom / thay đồ,toàn thân và chi tiết đang chỉnh,thanh công cụ ngoài silhouette
+aim,Shooting,ngắm / bắn / thay đạn / lia camera,tâm ngắm và miền xoay,cụm action theo tay đang dùng
+cards,Card game,chia / chọn / kéo lá / kết lượt,mặt bài và vùng thả,action cạnh phần tay bài còn trống
+racing,Racing,lái / cua / tăng tốc / đổi camera,đường phía trước và phạm vi lái,hai cạnh dưới nếu tránh được vùng lái
+tap,Tap anywhere,chạm / giữ / thả / xuất hiện overlay,điểm chạm và miền nhận tap gameplay,ngoại vi được dành riêng cho UI

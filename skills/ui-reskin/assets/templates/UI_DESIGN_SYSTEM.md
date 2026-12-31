@@ -6,6 +6,9 @@
 - Source UI, công nghệ, điểm vào, lệnh build/run, Gallery, Approval data
 - Nhóm hoặc màn hình trong phạm vi, hành vi giữ nguyên, constraint gameplay
 
+- Mã và link UI_INVENTORY.json đã chốt ở B, baseline, ngoại lệ và ID còn thiếu
+- Link UI_COVERAGE.json theo review build, báo cáo QA và Gallery tương ứng
+
 ## 2. Concept DNA, reference và định hướng
 
 - Concept DNA: bối cảnh/mood/ánh sáng · 3–5 chất liệu có thật trong thế giới · motif hình · người chơi/động từ gameplay · thể loại theo cơ chế · nền tảng đích; ánh xạ sang chất liệu khung, hình nút, font, palette, hoạ tiết, kiểu icon, hiệu ứng, và kết quả concept-fit gate (xem [chất lượng UI](../../references/ui-quality.md)).
@@ -44,6 +47,15 @@ Ghi button, icon và icon button, popup, frame, HUD, slider/progress, rarity và
 - Ngoại lệ overlap theo cặp và state
 - Vùng dành riêng của nền tảng (capsule, safeArea, dải playable) và layout dự phòng khi thiếu safeArea
 
+### 6.1. Ràng buộc theo gameplay
+
+| Màn hình / state / viewport | ID / P0–P4 | Vùng nhìn, input, owner | Anchor / giới hạn dịch | Min hit, gap, phép đổi | Nguồn kế thừa / ngoại lệ / lý do |
+|---|---|---|---|---|---|
+
+- Bản gốc, mã phương án L hoặc giữ gốc, phạm vi và hồ sơ quyết định trong concept.md
+- Danh mục plan QA, fixture, tệp đo, trạng thái thiếu dữ liệu và bằng chứng runtime
+- Tách duyệt phương án khỏi revision đã Approve trong Gallery
+
 ## 7. Dynamic content và trạng thái
 
 | Nhóm / state | Fixture biên | Quy tắc fallback | Bounds / quan hệ cần giữ |
@@ -51,8 +63,10 @@ Ghi button, icon và icon button, popup, frame, HUD, slider/progress, rarity và
 
 ## 8. Asset
 
-| Asset và source | Pipeline / alpha / compression | Kích thước và crop | Nhóm / state |
-|---|---|---|---|
+| ID asset và source | Component / slot / token | Màn hình / state | Hành động, lý do | Đầu ra / pipeline / alpha / crop | Bằng chứng |
+|---|---|---|---|---|---|
+
+Liên kết bảng chi tiết từ danh mục khi có nhiều nơi dùng chung. Ghi cả biến thể và override.
 
 ## 9. Kiểm tra và thay đổi quy chuẩn
 

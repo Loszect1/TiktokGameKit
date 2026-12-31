@@ -15,3 +15,7 @@ Dùng [template UI_DESIGN_SYSTEM.md](../assets/templates/UI_DESIGN_SYSTEM.md). G
 | Rarity frame | Cấu trúc chung; giữ màu token riêng theo rarity; palette theo khu dùng biến tương ứng |
 
 Trước khi sửa token/component dùng chung, dò toàn bộ nơi sử dụng trực tiếp và gián tiếp. Khi yêu cầu thiết lập thuộc tính chung (ví dụ radius cho nhóm của MAX), tự đồng bộ đúng thuộc tính đó cho các thành viên của nhóm, ưu tiên qua source dùng chung. Giữ biến thể hợp lệ, callback, nội dung và phần đã duyệt ngoài ảnh hưởng. Yêu cầu chỉ áp dụng cho một instance thì dùng biến thể/override phù hợp. Khi token có người dùng khác nhóm, giới hạn phạm vi để tránh thay đổi lan. Đọc trạng thái và phiên bản trong Gallery trước khi sửa. Kiểm tra diff và runtime, cập nhật ID/thuộc tính thực sự bị ảnh hưởng để Artist duyệt lại.
+
+## Kế thừa layout
+
+Tra theo thứ tự mặc định toàn game → nhóm → màn hình → state/viewport. Giá trị riêng chỉ ghi đè thuộc tính được duyệt. Ràng buộc gameplay và input vẫn áp dụng ở mọi cấp. Ví dụ Shop và Attack có thể dùng chung stroke nhưng có hit và anchor riêng. Lưu nguồn, lý do, mã đề xuất L và ngoại lệ theo phạm vi. Khi đồng bộ token gây thay đổi bố cục ngoài phương án, dừng phần lan truyền và trình lại L. Phân biệt cho phép triển khai bằng chat với chuẩn đã được Artist Approve trong Gallery.

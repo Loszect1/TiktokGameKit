@@ -16,6 +16,11 @@
     "architecture.json",
     "validation.json"
   ],
+  "ui-audit": [
+    "project.json",
+    "art-direction.json",
+    "validation.json"
+  ],
   "model-3d": [
     "project.json",
     "art-direction.json",

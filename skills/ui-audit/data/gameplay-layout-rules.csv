@@ -1,0 +1,15 @@
+mechanic,when,do,avoid,severity,verify
+all,HUD đang chơi,bảo vệ mục tiêu phải nhìn,che bằng hiệu ứng ngoài biên,critical,visual so với vùng nhìn theo state
+all,có thao tác,bảo vệ input kể cả vùng hit mở rộng,đặt nút phụ vào điểm bắt đầu kéo,critical,hit so với vùng input và log pointer
+all,HUD thay đổi,giữ tâm nút ổn định,đẩy control khi cập nhật số,high,so sánh tâm qua fixture
+slingshot,kéo hết lực,thử hướng biên hai phía,chỉ đo lúc idle,critical,đo nhiều đoạn kéo và thả
+slingshot,camera follow,đối chiếu HUD với đường bay,coi camera đứng yên,high,lấy mẫu đầu giữa cuối
+joystick,giữ và tấn công,tách phạm vi hai ngón,chỉ kiểm tra tâm joystick,critical,đồng thời hai pointer
+runner,đổi làn,giữ thoáng điểm nhìn xa,banner trên vật cản,critical,thử từng làn
+board,kéo vào ô cạnh,để lộ đích đến,booster chặn thả,critical,thả ở bốn góc
+idle,giá lên nhiều chữ số,giữ điểm tap ổn định,đổi vị trí nút theo giá,high,giá ngắn và dài
+fashion,phóng to,giữ chi tiết đang chỉnh trong khung,panel phủ phụ kiện,high,thử mức zoom hỗ trợ
+aim,lia và bắn,giữ đường ngắm và vùng xoay,nút phụ bắt kéo,critical,lia qua ranh giới nút
+cards,xòe bài,chừa lá ngoài cùng,nút kết lượt sát vùng chọn,high,thử tay bài lớn nhất
+racing,vào cua,giữ thoáng hướng ra cua,HUD quá rộng che đỉnh cua,critical,thử hai bên
+tap,tap nhanh,giữ thứ tự nhận input,overlay bật dưới ngón,critical,xác minh đúng đối tượng nhận up

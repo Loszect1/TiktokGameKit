@@ -4,6 +4,8 @@ Bắt đầu từ các quy tắc spacing dùng chung, điều chỉnh giá trị
 
 ## Anchor và vùng gameplay
 
+Trước khi bố trí HUD, đối chiếu [vùng gameplay](../../ui-audit/references/gameplay-layout.md), [ưu tiên từng nút](../../ui-audit/references/button-placement.md) và [luồng chạm](../../ui-audit/references/touch-interaction.md). Các vị trí dưới đây là gợi ý. Trình thay đổi tại [bước L](../workflow.md) trước khi sửa, kể cả khi xử lý tràn.
+
 Ghi khả năng sử dụng các vùng top/middle/bottom × left/center/right và quan hệ giữa chúng. Chừa vùng gameplay thực tế. Với Slingshot, score/distance ở giữa, HUD/chức năng sang hai bên, chừa nhân vật, ná, đường bay. Game có joystick dành vùng điều khiển dưới cho joystick/action, tránh che bằng HUD, banner hay popup phụ. Fashion có thể chừa nhân vật ở giữa và đặt công cụ dưới hoặc hai bên. Idle/tycoon ưu tiên tài nguyên, nâng cấp và progression. Áp dụng theo game, kể cả khi không có nút điều khiển. Kiểm tra HUD hai bên luôn cách score ở giữa khi cùng tăng kích thước.
 
 ## Vùng dành riêng của nền tảng

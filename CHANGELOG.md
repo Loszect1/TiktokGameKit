@@ -5,6 +5,7 @@ All notable changes to GameKit are documented in this file.
 ## [Unreleased]
 
 ### Added
+- New `ui-audit` skill, ported from the An UI Reskin workspace plugin (v1.0.0, by Hiếu Lê) and adapted to GameKit: full-game UI inventory (`UI_INVENTORY.json`, `UI_COVERAGE.json`) with `scripts/check_ui_coverage.py` (exit 0/1/2/3), gameplay layout analysis, button placement and touch-interaction references, and four lookup tables (genres, layout rules, button priority, anti-patterns). It lives in its own skill so the `ui-reskin` preflight stays under the 2000-character test limit.
 - New `vfx` skill: event-tier workflow with Artist approval gate, VFX Style DNA from Concept DNA, mechanics-first playbooks, implementation/mobile-budget rules, QA with a measurable rubric and `scripts/check_vfx.py` (flash rate, reduced variant, project-declared budgets, tier monotonicity), plus the research report `docs/game-vfx-research-2026.md`.
 - `vfx` library lookup (reuse / modify / new before creating particles, textures, presets or audio cues), determinism rule for cosmetic randomness, before/after measurement rule and optional approved-asset export.
 - `ui-reskin` reference `ui-quality.md` (Concept DNA and concept-fit gate with the rule that the three concepts differ in frame material/shape/font, mechanics-first genre playbooks, icon/backdrop/character-art quality, measurable rubric and blockers), plus the research report `docs/game-ui-research-2026.md`. One file keeps the task preflight output under the 2000-character test limit.

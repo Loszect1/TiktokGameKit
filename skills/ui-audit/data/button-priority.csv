@@ -1,0 +1,6 @@
+priority,role,examples,placement,verify
+P0,điều khiển cốt lõi,Attack / Jump / joystick,thuận tay và ổn định,thao tác lặp và đồng thời
+P1,hành động thường dùng,Reload / Boost / Skill,cạnh điều khiển liên quan,không chạm nhầm P0
+P2,thông tin phải thấy,HP / Ammo / Score,trong tầm quan sát ngoài vùng mục tiêu,đọc được khi nền thay đổi
+P3,tiện ích,Settings / Inventory / Shop,ngoại vi theo nhóm,không tranh input
+P4,khuyến mãi,Gift / Offer / Ads,khu phụ tách khỏi vùng thao tác nhanh,không thu hút hơn cảnh báo gameplay
