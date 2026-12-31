@@ -6,6 +6,13 @@ Bắt đầu từ các quy tắc spacing dùng chung, điều chỉnh giá trị
 
 Ghi khả năng sử dụng các vùng top/middle/bottom × left/center/right và quan hệ giữa chúng. Chừa vùng gameplay thực tế. Với Slingshot, score/distance ở giữa, HUD/chức năng sang hai bên, chừa nhân vật, ná, đường bay. Game có joystick dành vùng điều khiển dưới cho joystick/action, tránh che bằng HUD, banner hay popup phụ. Fashion có thể chừa nhân vật ở giữa và đặt công cụ dưới hoặc hai bên. Idle/tycoon ưu tiên tài nguyên, nâng cấp và progression. Áp dụng theo game, kể cả khi không có nút điều khiển. Kiểm tra HUD hai bên luôn cách score ở giữa khi cùng tăng kích thước.
 
+## Vùng dành riêng của nền tảng
+
+Xác định nền tảng đích trước khi đặt HUD; chưa rõ thì ghi "chưa chốt". Không đặt phần tử tương tác ở các vùng dưới đây và kiểm bằng `separate` hoặc `contains` trong [Technical QA](technical-qa.md).
+- **TikTok Mini Games:** capsule menu ở góc trên-phải. Đọc rect lúc chạy bằng `TTMinis.game.getMenuButtonBoundingClientRect()` (`width, height, top, right, bottom, left`, px, gốc trên-trái); doc không nêu kích thước mặc định nên không hard-code. Chuyển điều khiển phụ sang trên-trái hoặc dưới capsule. `getSystemInfo` có `safeArea` và `statusBarHeight` từ SDK 0.2.0 (TikTok 42.8.0) nhưng có thể vắng: luôn có layout dự phòng đã test.
+- **Playable ad:** dải trên và dưới dành cho countdown, nút đóng và consent của mạng quảng cáo; không đặt text, nút, CTA ở đó; không vẽ nút đóng hoặc UI hệ thống giả.
+- **Điều khiển cảm ứng:** nút hay dùng ≥44 pt, menu ≥28 pt; điều khiển chính ở vùng ngón cái dưới, phụ ở trên; joystick nổi; ≤5–6 điều khiển hiện cùng lúc; nút chính lớn hơn nút phụ, nút phụ xếp cung quanh nút chính; nav và hint không đặt sát cụm hành động, ẩn hoặc thu gọn khi đang chơi. Chi tiết theo cơ chế: [playbook](ui-quality.md#2-playbook-theo-cơ-chế).
+
 ## Padding và kích thước
 
 Mọi vùng chứa nội dung cần padding đo được. Tính theo biên hiển thị có cả stroke, bevel, shadow và text outline. Đo riêng biên nền, biên hiển thị, biên nội dung và hit area. Với 9-slice, khai báo riêng slice border bảo toàn góc, content padding, minimum size, text safe area có outline và hit area. Kiểm tra minimum size và kích thước sau resize để góc/stroke không lệch, thừa hoặc biến dạng.

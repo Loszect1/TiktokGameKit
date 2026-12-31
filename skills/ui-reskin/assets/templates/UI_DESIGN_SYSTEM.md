@@ -6,7 +6,9 @@
 - Source UI, công nghệ, điểm vào, lệnh build/run, Gallery, Approval data
 - Nhóm hoặc màn hình trong phạm vi, hành vi giữ nguyên, constraint gameplay
 
-## 2. Reference và định hướng
+## 2. Concept DNA, reference và định hướng
+
+- Concept DNA: bối cảnh/mood/ánh sáng · 3–5 chất liệu có thật trong thế giới · motif hình · người chơi/động từ gameplay · thể loại theo cơ chế · nền tảng đích; ánh xạ sang chất liệu khung, hình nút, font, palette, hoạ tiết, kiểu icon, hiệu ứng, và kết quả concept-fit gate (xem [chất lượng UI](../../references/ui-quality.md)).
 
 | Nguồn | Vai trò do Artist gán hoặc moodboard | Nhóm | Thông số suy ra và giả định |
 |---|---|---|---|
@@ -40,6 +42,7 @@ Ghi button, icon và icon button, popup, frame, HUD, slider/progress, rarity và
 - Padding các vùng chứa nội dung, visual bounds có hiệu ứng và hit area
 - 9-slice border, content padding, minimum size, text safe area và hit area riêng
 - Ngoại lệ overlap theo cặp và state
+- Vùng dành riêng của nền tảng (capsule, safeArea, dải playable) và layout dự phòng khi thiếu safeArea
 
 ## 7. Dynamic content và trạng thái
 

@@ -2,6 +2,14 @@
 
 All notable changes to GameKit are documented in this file.
 
+## [Unreleased]
+
+### Added
+- `ui-reskin` reference `ui-quality.md` (Concept DNA and concept-fit gate with the rule that the three concepts differ in frame material/shape/font, mechanics-first genre playbooks, icon/backdrop/character-art quality, measurable rubric and blockers), plus the research report `docs/game-ui-research-2026.md`. One file keeps the task preflight output under the 2000-character test limit.
+
+### Changed
+- `ui-reskin` workflow step 7, `reference-assets.md`, `layout.md` (platform-reserved zones: TikTok menu capsule, safeArea fallback, playable ad bands), `technical-qa.md` and the Design System template now point to the new references.
+
 ## [0.1.6]
 
 ### Changed

@@ -295,6 +295,29 @@ class Boundaries(unittest.TestCase):
                 self.assertEqual(res["skill_resources"], expected_resources[skill_name])
                 self.assertNotIn(f".gamekit/profiles/art/{profile}", res["context"])
 
+    def test_ui_reskin_quality_references(self):
+        import re
+        new_refs = ["ui-quality.md"]
+        with tempfile.TemporaryDirectory() as folder:
+            proj = Path(folder)
+            gamekit.init_project(type("Args", (), {"project": proj})())
+            res = gamekit.preflight(type("Args", (), {
+                "project": proj, "skill": "ui-reskin", "task": None, "offline": True,
+            })())
+            self.assertEqual(res["status"], "READY")
+            for name in new_refs:
+                self.assertIn(f"skills/ui-reskin/references/{name}", res["skill_resources"])
+        refs_dir = ROOT / "skills" / "ui-reskin" / "references"
+        workflow = (ROOT / "skills" / "ui-reskin" / "workflow.md").read_text(encoding="utf-8")
+        for name in new_refs:
+            self.assertIn(f"references/{name}", workflow)
+            self.assertIn(name, (refs_dir / "reference-assets.md").read_text(encoding="utf-8"))
+            text = (refs_dir / name).read_text(encoding="utf-8")
+            for target in re.findall(r"\]\(([^)#]+?)(?:#[^)]*)?\)", text):
+                if target.startswith("http"):
+                    continue
+                self.assertTrue((refs_dir / target).resolve().exists(), f"{name} links to missing {target}")
+
 
 if __name__ == "__main__":
     unittest.main()
