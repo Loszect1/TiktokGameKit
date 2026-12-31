@@ -1,0 +1,46 @@
+{
+  "gate": {
+    "master": "component-master.json",
+    "before": "before.json",
+    "after": "after.json",
+    "request": "request.json",
+    "prior": {
+      "map": "before/map.json",
+      "index": "before/index.json",
+      "ledger": "before/ledger.json",
+      "evidenceRoot": "before/evidence",
+      "measurements": "before/paint.json"
+    },
+    "next": {
+      "map": "after/map.json",
+      "index": "after/index.json",
+      "ledger": "after/ledger.json",
+      "evidenceRoot": "after/evidence",
+      "measurements": "after/paint.json"
+    },
+    "layoutContract": "layout.json"
+  },
+  "game": {
+    "schema": 1,
+    "game": "REPLACE",
+    "revision": "R-before",
+    "masterSha256": "REPLACE_WITH_SHA256_OF_APPROVED_MASTER_FILE",
+    "overrides": {}
+  },
+  "change": {
+    "schema": 1,
+    "game": "REPLACE",
+    "baseRevision": "R-before",
+    "revision": "R-candidate",
+    "masterSha256": "REPLACE_WITH_SHA256_OF_APPROVED_MASTER_FILE",
+    "baselineSha256": "REPLACE_WITH_SHA256_OF_APPROVED_PROJECT_SNAPSHOT",
+    "source": "REAL_USER_MESSAGE_OR_TICKET",
+    "allow": {
+      "/components/booster/art/fill": {
+        "from": "#168fcf",
+        "to": "#126ac7"
+      }
+    },
+    "geometryVariant": null
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameKit Studio UI Component Master (design units, LTRB)",
+  "$comment": "Immutable version; resolved snapshots are checked against this schema. Example numbers are not cross-family defaults.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "fit",
+        "splash",
+        "content",
+        "nineSlice",
+        "longText",
+        "defaults"
+      ],
+      "properties": {
+        "reference": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "fit": {
+          "const": "expand-uniform"
+        },
+        "splash": {
+          "const": "cover-preserve-focal"
+        },
+        "content": {
+          "const": "safe-area"
+        },
+        "nineSlice": {
+          "const": "fixed-caps-and-edge-thickness"
+        },
+        "longText": {
+          "const": "no-squeeze"
+        },
+        "defaults": {
+          "const": "by-family-not-global-pixels"
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_.-]*$": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "shape": {
+                  "enum": [
+                    "circle",
+                    "roundedRect",
+                    "rect",
+                    "capsule",
+                    "custom"
+                  ]
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "pivot": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "inkInsets": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "padding": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "safeMargin": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "gap": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "stroke": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "bevel": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "insets": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "hitOutsets": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "layout": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "alignment": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scroll": {
+                  "enum": [
+                    "none",
+                    "body",
+                    "list",
+                    "anchored"
+                  ]
+                },
+                "renderMode": {
+                  "enum": [
+                    "sliced",
+                    "aspect-preserved",
+                    "vector"
+                  ]
+                },
+                "sizePolicy": {
+                  "oneOf": [
+                    {
+                      "enum": [
+                        "fixed",
+                        "expand-width",
+                        "expand-height",
+                        "expand-both"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "width",
+                        "height"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "$ref": "#/$defs/sizeAxis"
+                        },
+                        "height": {
+                          "$ref": "#/$defs/sizeAxis"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "opticalLabelOffset": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "badgeSlot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "slotAnchors": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[A-Za-z][A-Za-z0-9_.-]*$": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "shape",
+                "width",
+                "height",
+                "pivot",
+                "anchor",
+                "inkInsets",
+                "padding",
+                "safeMargin",
+                "gap",
+                "radius",
+                "stroke",
+                "bevel",
+                "insets",
+                "hitOutsets",
+                "layout",
+                "alignment",
+                "scroll",
+                "renderMode",
+                "sizePolicy",
+                "opticalLabelOffset",
+                "badgeSlot",
+                "slotAnchors"
+              ],
+              "additionalProperties": false
+            },
+            "type": {
+              "type": "object",
+              "properties": {
+                "face": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "weight": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "size": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "longText": {
+                  "enum": [
+                    "wrap",
+                    "ellipsis-accessible",
+                    "scroll",
+                    "widen-by-family"
+                  ]
+                },
+                "fallbacks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "direction": {
+                  "enum": [
+                    "locale",
+                    "ltr",
+                    "rtl"
+                  ]
+                }
+              },
+              "required": [
+                "face",
+                "weight",
+                "size",
+                "longText",
+                "fallbacks",
+                "direction"
+              ],
+              "additionalProperties": false
+            },
+            "art": {
+              "type": "object",
+              "properties": {
+                "fill": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outline": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bevelLight": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bevelShadow": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "texture": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "icon": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "style": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "fill",
+                "outline",
+                "bevelLight",
+                "bevelShadow",
+                "texture",
+                "icon",
+                "style"
+              ],
+              "additionalProperties": false
+            },
+            "states": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "family",
+            "geo",
+            "art",
+            "states"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "layoutContractSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the approved, versioned role/spacing contract. Omitted only in legacy v0.1.24 snapshots; never retrofit an approved hash."
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "system",
+    "components"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sizeAxis": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "fixed",
+            "percent",
+            "fill",
+            "hug"
+          ]
+        },
+        "min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "fixed",
+              "percent"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value"
+        ]
+      }
+    },
+    "layoutSize": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "enum": [
+            "hug",
+            "fill"
+          ]
+        },
+        {
+          "$ref": "#/$defs/sizeAxis"
+        }
+      ]
+    },
+    "layoutNode": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "mode": {
+          "enum": [
+            "row",
+            "column",
+            "row-reverse",
+            "column-reverse",
+            "grid"
+          ]
+        },
+        "position": {
+          "enum": [
+            "flow",
+            "absolute",
+            "overlay"
+          ]
+        },
+        "justify": {
+          "enum": [
+            "start",
+            "end",
+            "flex-start",
+            "flex-end",
+            "center",
+            "space-between",
+            "space-around",
+            "space-evenly"
+          ]
+        },
+        "align": {
+          "enum": [
+            "start",
+            "end",
+            "center",
+            "stretch",
+            "baseline"
+          ]
+        },
+        "width": {
+          "$ref": "#/$defs/layoutSize"
+        },
+        "height": {
+          "$ref": "#/$defs/layoutSize"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layoutNode"
+          }
+        },
+        "collection": {
+          "type": "object",
+          "required": [
+            "key",
+            "template"
+          ],
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "template": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "autoLayout": {
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "spec": {
+          "$ref": "#/$defs/layoutNode"
+        },
+        "tokens": {
+          "type": "object"
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

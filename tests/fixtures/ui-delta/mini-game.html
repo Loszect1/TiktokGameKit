@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en" data-game="delta-fixture" data-revision="R1"><meta charset="utf-8"><title>GameKit route fixture (not game content)</title><style>
+*{box-sizing:border-box}body{margin:0;background:#121c2e;color:white;font:18px sans-serif}main{padding:20px}button{font:inherit;padding:5px 10px}header{background:#1188bb;padding:8px;border:3px solid #113355}aside{background:#784987;padding:14px;margin:14px 0;border:4px solid #ac82bc}p{margin:0}
+</style><body><main><section id="home"><h1>Home</h1><button id="play">Play</button></section><section id="game" hidden><header><strong>Gameplay</strong> <button id="gear">Settings</button></header><aside hidden><p>Preferences</p><button id="close">Close</button></aside></section></main><script>
+const home=document.querySelector('#home'),game=document.querySelector('#game'),settings=document.querySelector('aside');
+play.onclick=()=>{home.hidden=true;game.hidden=false};gear.onclick=()=>{settings.hidden=false};document.querySelector('#close').onclick=()=>{settings.hidden=true};
+window.routeInfo=()=>settings.hidden?(game.hidden?['Home','start']:['Gameplay','start/play']):['Settings','start/play/settings'];
+</script></body></html>

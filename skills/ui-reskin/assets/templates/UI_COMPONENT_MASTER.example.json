@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "example-not-production",
+  "version": "1.0.0",
+  "system": {
+    "reference": [
+      1080,
+      1920
+    ],
+    "fit": "expand-uniform",
+    "splash": "cover-preserve-focal",
+    "content": "safe-area",
+    "nineSlice": "fixed-caps-and-edge-thickness",
+    "longText": "no-squeeze",
+    "defaults": "by-family-not-global-pixels"
+  },
+  "components": {
+    "booster": {
+      "family": "hud.round-control",
+      "geo": {
+        "shape": "circle",
+        "width": 144,
+        "height": 144,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": "bottom-left",
+        "inkInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "padding": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "safeMargin": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "gap": 8,
+        "radius": 72,
+        "stroke": 4,
+        "bevel": 6,
+        "insets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hitOutsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "layout": "single",
+        "alignment": "center",
+        "scroll": "none",
+        "renderMode": "aspect-preserved",
+        "sizePolicy": "fixed",
+        "opticalLabelOffset": [
+          0,
+          0
+        ],
+        "badgeSlot": "top-right",
+        "slotAnchors": {}
+      },
+      "art": {
+        "fill": "#168fcf",
+        "outline": "#10394a",
+        "bevelLight": "#66ddff",
+        "bevelShadow": "#10659d",
+        "texture": "none",
+        "icon": "booster-original",
+        "style": "hud.blue"
+      },
+      "states": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    "progressBar": {
+      "family": "hud.progress",
+      "geo": {
+        "shape": "roundedRect",
+        "width": 504,
+        "height": 84,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": "top-center",
+        "inkInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "padding": [
+          12,
+          8,
+          12,
+          8
+        ],
+        "safeMargin": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "gap": 8,
+        "radius": 16,
+        "stroke": 4,
+        "bevel": 6,
+        "insets": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "hitOutsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "layout": "label-and-fill",
+        "alignment": "center",
+        "scroll": "none",
+        "renderMode": "sliced",
+        "sizePolicy": "fixed",
+        "opticalLabelOffset": [
+          0,
+          0
+        ],
+        "badgeSlot": "none",
+        "slotAnchors": {
+          "label": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "art": {
+        "fill": "#168fcf",
+        "outline": "#10394a",
+        "bevelLight": "#66ddff",
+        "bevelShadow": "#10659d",
+        "texture": "none",
+        "icon": "none",
+        "style": "hud.bar"
+      },
+      "states": [
+        "progress"
+      ],
+      "type": {
+        "face": "Approved family",
+        "weight": 900,
+        "size": 32,
+        "longText": "wrap",
+        "fallbacks": [
+          "Native locale fallback"
+        ],
+        "direction": "locale"
+      }
+    }
+  }
+}
