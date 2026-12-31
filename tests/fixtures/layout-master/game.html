@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Isolated component contract fixture</title><style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#101d34;color:#fff;font:600 24px/1 Arial,sans-serif}#safe{position:absolute;transform-origin:0 0}#shell{position:absolute;width:800px;height:652px;left:50%;top:50%;transform:translate(-50%,-50%);background:#1483bf;border-radius:24px}
+#title,#panel,#actions{position:absolute;left:50%;transform:translateX(-50%)}#title{top:16px;width:350px;height:100px;text-align:center;line-height:100px;background:#1356a4;border-radius:18px}
+#panel{top:160px;width:700px;height:340px;background:#ffedc9;border-radius:16px;color:#13283b}#list{position:absolute;inset:20px;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;scrollbar-width:none}.row{display:block;height:72px;width:100%;text-align:left;background:#749ec0;border:0;color:white;border-radius:8px;margin:0 0 8px;padding:12px;font:inherit}
+#actions{top:530px;width:400px;height:78px;background:#2c559a;border-radius:12px}#button{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:12px;background:#84af33;color:#0f2501;font:inherit}#icon{display:block;width:26px;height:26px;background:#173947;clip-path:polygon(0 0,100% 50%,0 100%)}#label{display:block}#status{position:absolute;right:24px;bottom:18px}
+</style><div id="safe"><main id="shell"><header id="title">Invite</header><section id="panel"><div id="list"></div></section><div id="actions"><button id="button"><span id="icon"></span><canvas id="label" aria-label="Free"></canvas></button></div></main><output id="status"></output></div>
+<script>
+const ids=['safe','shell','title','panel','list','slot','actions','button','icon','label'];
+const node=id=>id==='slot'?document.querySelector('.row'):document.getElementById(id);
+const rect=e=>{const a=e.getBoundingClientRect();return [a.x,a.y,a.width,a.height]};
+// Crop the fixture's actual glyph bitmap to nontransparent ink, not its text allocation.
+{const temp=document.createElement('canvas');temp.width=130;temp.height=50;const c=temp.getContext('2d',{willReadFrequently:true});c.font='600 24px Arial';c.fillStyle='#0f2501';c.fillText('Free',5,35);const a=c.getImageData(0,0,130,50).data;let l=130,t=50,r=0,b=0;for(let y=0;y<50;y++)for(let x=0;x<130;x++)if(a[(130*y+x)*4+3]>0){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}const label=document.querySelector('#label');label.width=r-l+1;label.height=b-t+1;label.getContext('2d').drawImage(temp,l,t,label.width,label.height,0,0,label.width,label.height)}
+const params=new URLSearchParams(location.search);if(params.has('blue'))node('panel').style.background='#6a8ee4';
+let tr=[],did=null,offset=[],size=[];
+function scale(){const s=Math.min(innerWidth/1080,innerHeight/1920);Object.assign(node('safe').style,{width:innerWidth/s+'px',height:innerHeight/s+'px',transform:'scale('+s+')'})}
+scale();addEventListener('resize',()=>{scale();tr.push('resize-settled')});node('list').addEventListener('scroll',()=>tr.push('scroll-settled'));
+for(let i=1;i<=(params.has('sparse')?1:6);i++){const b=document.createElement('button');b.className='row';b.dataset.id='row'+i;b.textContent='Reward '+i;node('list').appendChild(b);b.addEventListener('click',ev=>{document.querySelector('#status').textContent='Selected '+b.dataset.id;const rt='detail';document.body.dataset.route=rt;did.callback='chooseItem';did.outcome='route:'+rt;tr.push('observed-outcome')})}
+const list=node('list');document.addEventListener('pointerdown',e=>{tr.push('pointerdown');if(!e.target.classList.contains('row'))return;did={trusted:e.isTrusted,dispatch:e.target.classList.contains('row')?'slot':'unexpected',dataId:e.target.dataset.id,clip:rect(list),hit:rect(e.target),pointer:[e.clientX,e.clientY]}});document.addEventListener('pointerup',()=>tr.push('pointerup'));
+window.obs=()=>Object.fromEntries(ids.map(id=>[id,{ink:rect(node(id)),inner:rect(node(id)),...(id==='slot'?{dataId:node(id).dataset.id}:{})}]));
+window.begin=()=>{tr=[];did=null;size=[innerWidth,innerHeight];offset=list.scrollTop;document.body.dataset.route='home/invite'};
+window.probe=()=>({chronology:tr.filter((x,i,a)=>i===0||x!==a[i-1]),...did,viewBefore:size,viewAfter:[innerWidth,innerHeight],scrollBefore:offset,scrollAfter:list.scrollTop,endRoute:document.body.dataset.route});
+</script></html>

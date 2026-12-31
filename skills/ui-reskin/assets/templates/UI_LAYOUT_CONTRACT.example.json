@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "families": {
+    "inviteList": {
+      "roles": {
+        "safe": "safeArea",
+        "shell": "popupShell",
+        "title": "titleFrame",
+        "panel": "contentPanel",
+        "list": "itemGroup",
+        "slot": "itemRow",
+        "actions": "actionRow",
+        "button": "button",
+        "icon": "icon",
+        "label": "label"
+      },
+      "legacyAliases": {
+        "white-frame": "panel"
+      },
+      "relations": [
+        {
+          "kind": "margin",
+          "parent": "safe",
+          "children": [
+            "shell"
+          ],
+          "min": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "centerX": true
+        },
+        {
+          "kind": "padding",
+          "parent": "panel",
+          "children": [
+            "list"
+          ],
+          "min": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "exact": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "centerX": true
+        },
+        {
+          "kind": "gap",
+          "a": "panel",
+          "b": "actions",
+          "axis": "y",
+          "value": 30
+        },
+        {
+          "kind": "verticalBalance",
+          "shell": "shell",
+          "title": "title",
+          "first": "panel",
+          "last": "actions",
+          "ratio": 1
+        },
+        {
+          "kind": "align",
+          "a": "panel",
+          "b": "actions",
+          "edge": "centerX"
+        },
+        {
+          "kind": "slot",
+          "parent": "list",
+          "item": "slot",
+          "anchor": [
+            0,
+            0
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "dataId": "row1"
+        },
+        {
+          "kind": "padding",
+          "parent": "button",
+          "children": [
+            "icon",
+            "label"
+          ],
+          "min": [
+            12,
+            8,
+            12,
+            8
+          ],
+          "centerX": true,
+          "centerY": true
+        },
+        {
+          "kind": "gap",
+          "a": "icon",
+          "b": "label",
+          "axis": "x",
+          "value": 12
+        },
+        {
+          "kind": "rhythm",
+          "basis": "shell",
+          "dimension": "width",
+          "from": {
+            "node": "panel",
+            "box": "ink",
+            "edge": "bottom"
+          },
+          "to": {
+            "node": "actions",
+            "box": "ink",
+            "edge": "top"
+          },
+          "range": [
+            0.035,
+            0.04
+          ]
+        }
+      ],
+      "actions": {
+        "lastRow": {
+          "after": "resize+scroll",
+          "gesture": "tap",
+          "target": "slot",
+          "callback": "chooseItem",
+          "outcome": "route:detail",
+          "dataId": "row6"
+        }
+      }
+    },
+    "inviteListSparse": {
+      "roles": {
+        "safe": "safeArea",
+        "shell": "popupShell",
+        "title": "titleFrame",
+        "panel": "contentPanel",
+        "list": "itemGroup",
+        "slot": "itemRow",
+        "actions": "actionRow",
+        "button": "button",
+        "icon": "icon",
+        "label": "label"
+      },
+      "legacyAliases": {
+        "white-frame": "panel"
+      },
+      "relations": [
+        {
+          "kind": "margin",
+          "parent": "safe",
+          "children": [
+            "shell"
+          ],
+          "min": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "centerX": true
+        },
+        {
+          "kind": "padding",
+          "parent": "panel",
+          "children": [
+            "list"
+          ],
+          "min": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "exact": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "centerX": true
+        },
+        {
+          "kind": "gap",
+          "a": "panel",
+          "b": "actions",
+          "axis": "y",
+          "value": 30
+        },
+        {
+          "kind": "verticalBalance",
+          "shell": "shell",
+          "title": "title",
+          "first": "panel",
+          "last": "actions",
+          "ratio": 1
+        },
+        {
+          "kind": "align",
+          "a": "panel",
+          "b": "actions",
+          "edge": "centerX"
+        },
+        {
+          "kind": "slot",
+          "parent": "list",
+          "item": "slot",
+          "anchor": [
+            0,
+            0
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "dataId": "row1"
+        },
+        {
+          "kind": "padding",
+          "parent": "button",
+          "children": [
+            "icon",
+            "label"
+          ],
+          "min": [
+            12,
+            8,
+            12,
+            8
+          ],
+          "centerX": true,
+          "centerY": true
+        },
+        {
+          "kind": "gap",
+          "a": "icon",
+          "b": "label",
+          "axis": "x",
+          "value": 12
+        },
+        {
+          "kind": "rhythm",
+          "basis": "shell",
+          "dimension": "width",
+          "from": {
+            "node": "panel",
+            "box": "ink",
+            "edge": "bottom"
+          },
+          "to": {
+            "node": "actions",
+            "box": "ink",
+            "edge": "top"
+          },
+          "range": [
+            0.035,
+            0.04
+          ]
+        }
+      ],
+      "actions": {}
+    }
+  },
+  "states": {
+    "invite": "inviteList",
+    "inviteSparse": "inviteListSparse"
+  }
+}
